@@ -41,8 +41,8 @@ home: true
         if (shown) {
           var playing = video.play();
           if (playing) playing.catch(function () {});
-        } else {
-          video.pause();
+        } else if (box && !box.hidden) {
+          video.pause();  // the large video is playing instead
         }
       }
       function toggle(on) {
@@ -265,8 +265,8 @@ home: true
 
     <div class="row">
       <span class="row-label"><span class="preview"><button type="button" class="preview-link" aria-expanded="false" aria-controls="mm-card">RL for Mini Metro</button><span class="preview-card video-card" id="mm-card" role="tooltip">
-        <video src="{{ site.baseurl }}/images/posts/mini-metro-rl.mp4?v={{ site.time | date: '%s' }}" width="1280" height="654" muted loop playsinline preload="metadata" data-full="{{ site.baseurl }}/images/posts/mini-metro-rl-full.mp4?v={{ site.time | date: '%s' }}" aria-hidden="true"></video>
-        <span class="vc-caption">Claude Sonnet 5.5 on London</span>
+        <video src="{{ site.baseurl }}/images/posts/demo_video.mp4?v={{ site.time | date: '%s' }}" width="1800" height="1000" muted loop playsinline preload="metadata" data-full="{{ site.baseurl }}/images/posts/demo_video.mp4?v={{ site.time | date: '%s' }}" aria-hidden="true"></video>
+        <span class="vc-caption">Claude Opus 5.5 on London</span>
       </span></span> <span class="row-year row-soon">Coming soon</span></span>
     </div>
   </section>
